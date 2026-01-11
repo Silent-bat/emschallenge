@@ -1,10 +1,12 @@
 import { redirect } from "react-router"
+import { getUserSession } from "~/utils/auth.server";
 
-export async function loader() {
-  // This redirects to the employees page.
-  // If you want to create a home page with navigation buttons
-  // to the employees page, you can remove the redirection.
-  return redirect("/employees")
+export async function loader({ request }: any) {
+  const user = await getUserSession(request);
+  if (!user) {
+    return redirect("/login");
+  }
+  return redirect("/employees");
 }
 
 export default function RootPage() {

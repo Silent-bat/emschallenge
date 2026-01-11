@@ -1,25 +1,615 @@
-/* Uncomment to enable TailwindCSS */
+/* Clean Professional Styling for Employee Management System */
 
-/* @import "tailwindcss";
-
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html,
+:root {
+  --primary-color: #2563eb;
+  --primary-dark: #1e40af;
+  --primary-light: #3b82f6;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #e2e8f0;
+  --sidebar-hover: #334155;
+  --bg-color: #f8fafc;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
+  --hover-bg: #f1f5f9;
+}
+
 body {
-  @apply bg-white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg-color);
+  min-height: 100vh;
+  color: var(--text-color);
+  line-height: 1.6;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: light;
+/* Main container styling */
+#root {
+  min-height: 100vh;
+}
+
+/* Layout with sidebar */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 0;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h1 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.sidebar-header p {
+  color: var(--sidebar-text);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  opacity: 0.8;
+}
+
+.sidebar-nav {
+  padding: 1rem 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin: 0.25rem 0;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0.875rem 1.5rem;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.sidebar-nav a:hover {
+  background: var(--sidebar-hover);
+  text-decoration: none;
+  padding-left: 2rem;
+}
+
+.sidebar-nav a.active {
+  background: var(--primary-color);
+  border-right: 4px solid white;
+}
+
+.sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--sidebar-bg);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  padding: 2rem;
+  background: var(--bg-color);
+}
+
+/* Headings */
+h1 {
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid var(--primary-color);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+h2 {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Links */
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Buttons */
+button {
+  transition: all 0.3s ease;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Form inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Tables */
+table {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid var(--border-color);
+}
+
+table thead tr {
+  background: var(--sidebar-bg);
+  color: white;
+}
+
+table thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+table tbody tr {
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--border-color);
+}
+
+table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+table tbody tr:nth-child(even) {
+  background-color: white;
+}
+
+table tbody tr:nth-child(odd) {
+  background-color: #fafbfc;
+}
+
+/* Search and filter section */
+form input[type="text"] {
+  flex: 1;
+}
+
+/* Navigation lists */
+ul[style*="list-style: none"] {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+ul[style*="list-style: none"] a {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+
+ul[style*="list-style: none"] a:hover {
+  background-color: var(--hover-bg);
+  text-decoration: none;
+}
+
+/* Form sections */
+div[style*="gridColumn: '1 / -1'"] h2 {
+  color: var(--primary-color);
+  border-left: 4px solid var(--primary-color);
+  padding-left: 1rem;
+}
+
+/* Photo preview styling */
+img[alt*="employee" i],
+img[alt*="Employee" i] {
+  border: 3px solid #e2e8f0;
+  transition: border-color 0.2s ease;
+}
+
+img[alt*="employee" i]:hover,
+img[alt*="Employee" i]:hover {
+  border-color: var(--primary-color);
+}
+
+/* Avatar placeholders */
+div[style*="borderRadius: '50%'"] {
+  background: var(--primary-color) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+/* Pagination */
+a[href*="page="] {
+  background: white;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 6px;
+  color: var(--primary-color);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a[href*="page="]:hover {
+  background: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* View toggle buttons */
+button[style*="backgroundColor"][style*="#007bff"],
+button[style*="backgroundColor"][style*="#f8f9fa"] {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+button[style*="backgroundColor: #f8f9fa"] {
+  background: white !important;
+  border: 2px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+}
+
+button[style*="backgroundColor: #f8f9fa"]:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+/* Submit buttons */
+button[type="submit"] {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem 2rem !important;
+  font-size: 1rem;
+}
+
+button[type="submit"]:hover {
+  background: var(--primary-dark) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* HR dividers */
+hr {
+  border: none;
+  height: 1px;
+  background: var(--border-color);
+  margin: 2rem 0;
+}
+
+/* Sort indicators */
+th[style*="cursor: pointer"]:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Schedule-X Calendar custom styling */
+.sx-react-calendar-wrapper {
+  width: 100%;
+  max-width: 100%;
+  height: 700px;
+  max-height: 80vh;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.sx__calendar-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Custom event styling */
+.sx__event {
+  background: var(--primary-color) !important;
+  border: 2px solid var(--primary-dark) !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  opacity: 0.95 !important;
+}
+
+.sx__event:hover {
+  opacity: 1 !important;
+  transform: scale(1.02) !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+  z-index: 10 !important;
+}
+
+/* Handle overlapping events - make them more visible */
+.sx__event-wrapper {
+  z-index: 1 !important;
+}
+
+.sx__event-wrapper:hover {
+  z-index: 100 !important;
+}
+
+/* Different colors for better visibility when events overlap */
+.sx__event:nth-child(1) {
+  background: #2563eb !important;
+  border-color: #1e40af !important;
+}
+
+.sx__event:nth-child(2) {
+  background: #059669 !important;
+  border-color: #047857 !important;
+}
+
+.sx__event:nth-child(3) {
+  background: #dc2626 !important;
+  border-color: #b91c1c !important;
+}
+
+.sx__event:nth-child(4) {
+  background: #d97706 !important;
+  border-color: #b45309 !important;
+}
+
+.sx__event:nth-child(5) {
+  background: #7c3aed !important;
+  border-color: #6d28d9 !important;
+}
+
+.sx__event:nth-child(6) {
+  background: #db2777 !important;
+  border-color: #be185d !important;
+}
+
+.sx__event:nth-child(7) {
+  background: #0891b2 !important;
+  border-color: #0e7490 !important;
+}
+
+/* Event title styling */
+.sx__event-title {
+  font-weight: 600 !important;
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Time display in events */
+.sx__event-time {
+  font-size: 0.75rem !important;
+  opacity: 0.9 !important;
+  color: white !important;
+}
+
+/* Active/dragging state */
+.sx__event.is-dragging {
+  opacity: 0.7 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3) !important;
+  z-index: 1000 !important;
+}
+
+/* Make overlapping events stackable */
+.sx__time-grid-event {
+  z-index: auto !important;
+}
+
+.sx__time-grid-event:hover {
+  z-index: 50 !important;
+}
+
+/* Loading states */
+div[style*="Loading"] {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%) !important;
+  border: 2px dashed #cbd5e0 !important;
+}
+
+/* Small text styling */
+small {
+  color: #718096;
+  font-style: italic;
+}
+
+/* Document links */
+a[href^="/uploads"] {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #f7fafc;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+  margin: 0.25rem 0;
+  transition: all 0.2s ease;
+}
+
+a[href^="/uploads"]:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  text-decoration: none;
+  transform: translateX(4px);
+}
+
+/* Login/Auth pages */
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding: 2rem;
+}
+
+.auth-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  border: none;
+  display: block;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.form-group input {
+  padding: 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.auth-error {
+  background: #fee;
+  border: 1px solid #fcc;
+  color: #c33;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: #64748b;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: white;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--sidebar-text);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
   }
-
-  @media (prefers-color-scheme: light) {
-    color-scheme: dark;
+  
+  table {
+    font-size: 0.9rem;
   }
-} */
-
-body {
-  font-family: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  
+  button, input, select {
+    font-size: 0.9rem;
+  }
 }
