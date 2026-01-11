@@ -31,6 +31,24 @@ export default function LoginPage() {
     <div className="auth-container">
       <div className="auth-card">
         <h1>Login</h1>
+        
+        <div style={{ 
+          background: '#f0f9ff', 
+          border: '1px solid #bae6fd', 
+          borderRadius: '6px', 
+          padding: '12px', 
+          marginBottom: '20px',
+          fontSize: '0.9rem'
+        }}>
+          <strong style={{ display: 'block', marginBottom: '8px', color: '#0369a1' }}>
+            Default Credentials:
+          </strong>
+          <div style={{ color: '#0c4a6e' }}>
+            <div>📧 Email: <code style={{ background: 'white', padding: '2px 6px', borderRadius: '3px' }}>admin@company.com</code></div>
+            <div style={{ marginTop: '4px' }}>🔑 Password: <code style={{ background: 'white', padding: '2px 6px', borderRadius: '3px' }}>admin</code></div>
+          </div>
+        </div>
+
         <Form method="post" className="auth-form">
           {actionData?.error && (
             <div className="auth-error">{actionData.error}</div>
