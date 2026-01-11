@@ -7,7 +7,7 @@
 [![SQLite](https://img.shields.io/badge/SQLite-3-green?style=flat-square)](https://www.sqlite.org/)
 [![Schedule-X](https://img.shields.io/badge/Schedule--X-Latest-purple?style=flat-square)](https://schedule-x.dev/)
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -23,21 +23,21 @@
 - [Deployment](#deployment)
 - [License](#license)
 
-## 🎯 Overview
+## Overview
 
 The Employee Management System (EMS) is a modern web application designed to streamline HR operations by providing comprehensive tools for managing employees and tracking their work hours through an intuitive timesheet system.
 
 ### Key Highlights
 
-- ✅ **All 13 Core Requirements Implemented**
-- ✅ **All 12 Bonus Features Completed**
-- 🔐 **Secure Authentication System**
-- 📅 **Interactive Drag-and-Drop Calendar**
-- 📁 **File Upload Support (Photos & Documents)**
-- 🎨 **Clean, Professional UI/UX**
-- 🚀 **Production-Ready Code**
+- **All 13 Core Requirements Implemented**
+- **All 12 Bonus Features Completed**
+- **Secure Authentication System**
+- **Interactive Drag-and-Drop Calendar**
+- **File Upload Support (Photos & Documents)**
+- **Clean, Professional UI/UX**
+- **Production-Ready Code**
 
-## ✨ Features
+## Features
 
 ### Employee Management
 
@@ -86,7 +86,7 @@ The Employee Management System (EMS) is a modern web application designed to str
 - **Loading States**: Proper feedback during async operations
 - **Error Handling**: User-friendly error messages
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React 19** - UI library
@@ -106,7 +106,7 @@ The Employee Management System (EMS) is a modern web application designed to str
 - **ESLint** - Code linting
 - **TypeScript Compiler** - Type checking
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -153,7 +153,7 @@ Email: admin@company.com
 Password: admin
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ems-challenge/
@@ -195,7 +195,7 @@ ems-challenge/
 └── README.md
 ```
 
-## 🎨 Features Deep Dive
+## Features Deep Dive
 
 ### 1. Employee Management
 
@@ -286,7 +286,7 @@ ems-challenge/
 - Downloadable links in edit form
 - Accumulative (not replaced on update)
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Authentication
 - `POST /login` - Authenticate user
@@ -308,7 +308,7 @@ ems-challenge/
 - `POST /timesheets/:id` - Update timesheet
 - `PATCH /api/timesheets/:id` - Update timesheet dates (drag-and-drop)
 
-## 🗄 Database Schema
+## Database Schema
 
 ### Users Table
 ```sql
@@ -351,7 +351,7 @@ CREATE TABLE timesheets (
 );
 ```
 
-## 🔐 Authentication
+## Authentication
 
 ### Password Security
 - Passwords hashed using SHA-256
@@ -369,7 +369,7 @@ All application routes require authentication except:
 - `/login`
 - `/register`
 
-## 📸 Screenshots
+## Screenshots
 
 ### Login Page
 - Clean login form with credentials display
@@ -400,7 +400,7 @@ All application routes require authentication except:
 - Search and filter
 - Quick edit access
 
-## 💻 Development
+## Development
 
 ### Available Scripts
 
@@ -433,7 +433,7 @@ npm run start           # Start production server
 4. **Security**: Protected routes and secure sessions
 5. **Performance**: Optimized builds with Vite
 
-## 🚢 Deployment
+## Deployment
 
 ### Build for Production
 
@@ -466,7 +466,7 @@ SESSION_SECRET=your-secret-key-here
 - For production scale, consider PostgreSQL or MySQL
 - Ensure `public/uploads/` is persistent (use cloud storage for production)
 
-## 📦 Dependencies
+## Dependencies
 
 ### Core
 - `react` & `react-dom` - ^19.0.0
@@ -490,7 +490,7 @@ SESSION_SECRET=your-secret-key-here
 - `vite` - ^5.4.11
 - `@react-router/dev` - ^7.1.5
 
-## 🎯 Requirements Checklist
+## Requirements Checklist
 
 ### Core Requirements (13/13) ✅
 
@@ -523,7 +523,7 @@ SESSION_SECRET=your-secret-key-here
 11. ✅ Search bar for timesheets
 12. ✅ Filter timesheets by employee
 
-### Extra Features ✨
+### Extra Features
 
 - ✅ Authentication system
 - ✅ User registration
@@ -534,7 +534,7 @@ SESSION_SECRET=your-secret-key-here
 - ✅ Professional styling
 - ✅ Responsive design
 
-## 🤝 Contributing
+## Contributing
 
 This is a challenge submission project. If you'd like to suggest improvements:
 
@@ -543,22 +543,20 @@ This is a challenge submission project. If you'd like to suggest improvements:
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
+## License
 
 This project is part of a technical challenge submission.
 
-## 👤 Author
+## Author
 
 **Silent-bat**
 - GitHub: [@Silent-bat](https://github.com/Silent-bat)
 - Repository: [emschallenge](https://github.com/Silent-bat/emschallenge)
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - React Router team for the excellent framework
 - Schedule-X for the calendar component
 - EMS Challenge organizers for the opportunity
 
 ---
-
-**Built with ❤️ using React Router 7**
